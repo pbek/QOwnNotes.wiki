@@ -1,5 +1,3 @@
-# Full feature integration with Android OS native apps (Linux edition)
-
 This article is about using Android OS native apps to view and edit QOwnNotes made notes with maximum comfort and features. Most of the workarounds described here are specific for Linux but some can be used with any other OS. This article was composed on Linux and Android using the apps and workaround described below.
 
 
