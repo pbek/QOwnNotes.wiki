@@ -8,16 +8,16 @@ QOwnNotes uses plain text files with markdown syntax to store it's notes. We can
 After trying almost every markdown editor available in Play Store I found two which are light and most suited for viewing and editing folder structured notes: 
 
 **[MarkdownX](https://play.google.com/store/apps/details?id=com.ryeeeeee.markdownx&hl=en)** 
-+ Great editor with easy formatting and image inserting;
-? File sorted by name;
+- Great editor with easy formatting and image inserting;
+- File sorted by name;
 - Hardcoded "save directory" (/storage/emulated/0/Android/data/com.ryeeeeee.markdownx/files/notes/);
 - No syntax highlighting in editor;
 - Not customizable.
 
 **[Writeily Pro](https://play.google.com/store/apps/details?id=me.writeily&hl=en)**  
-+ Much more customizable: you can set "save directory", change fonts, lock the app with pin or password and so on;
-+ Editor has syntax highlighting;
-? Files sorted by modification time;
+- Much more customizable: you can set "save directory", change fonts, lock the app with pin or password and so on;
+- Editor has syntax highlighting;
+- Files sorted by modification time;
 - No buttons for easy inserting or formatting, you'll have to write all the markdown code yourself.
 
 Personally I like MarkdownX more but Writeily Pro is strong contender and have some features you might find useful. 
