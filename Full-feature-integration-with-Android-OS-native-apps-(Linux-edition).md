@@ -41,10 +41,10 @@ My QOwnNotes note folders on the laptop are all stored in one directory which is
 ## Features and integration
 
 After initial sync we have all the notes in markdown editor which provides the basic features:  
-1) View and edit notes;
-2) Render markdown;
-3) Same folder structure as in QOwnNotes;
-4) Notes and text search.
+1. View and edit notes;  
+2. Render markdown;  
+3. Same folder structure as in QOwnNotes;  
+4. Notes and text search.
 
 No tags, no inline images, no links to notes or stored files.
 
@@ -125,7 +125,6 @@ for file in $(find `pwd` -name *.md)
 do 
     for tag in $(echo $file|awk -vRS="]" -vFS="[" '{print $2}')
     do 
-    #[[ $tag="\n" ]] && tag=Untagged 
     test -d "Tag/$tag" || mkdir -p "Tag/$tag" && cp -s $file "Tag/$tag" 
     done
 done
