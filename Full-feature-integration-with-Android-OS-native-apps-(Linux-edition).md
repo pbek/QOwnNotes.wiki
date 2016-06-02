@@ -180,3 +180,5 @@ Markdown editor provides additional features but it's too bloated when it comes 
 For having even faster use I've put the shortcut for it's EditorActivity to the main screen. Such app activity shortcuts can be put by Sumsung TouchWiz, using [Tasker](https://play.google.com/store/apps/details?id=net.dinglisch.android.taskerm&hl=en) with [Secure Setting plug-in](https://play.google.com/store/apps/details?id=com.intangibleobject.securesettings.plugin&hl=en) or [many other apps](https://play.google.com/store/search?q=activity%20shortcut&c=apps&hl=en).
 
 As such "fast notes" will have .txt extension they won't be shown in markdown editor, only in Fast Notepad. They will appear in QOwnNotes though where you can move their content to some other notes.
+
+**TODO: Workout some grouping for inbox notes, conversion for images put to inbox into notes.**
