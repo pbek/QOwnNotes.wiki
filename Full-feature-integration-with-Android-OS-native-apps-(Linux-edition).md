@@ -109,7 +109,7 @@ QtObject {
 ```
 Using this script we will get the note files names as "Note name [tag1] [tag2]" so file name search can now search for tags.
 
-But search is not handy on the run. That's where the "path" shall be used. We'll make a parallel directory structure based on tags for quick navigation. With tags now appended to note name the shell script below will create a new "Tags" directory with tags as subdirs and symlinks for all tagged notes there. Using symlinks allows correct saving and syncing of changes made to the notes opened from new "Tags" directory.
+But search is not handy on the run. That's where the "path" shall be used. We'll make a parallel directory structure based on tags for quick navigation. With tags now appended to note name the shell script below will create a new "Tag" directory with tags as subdirs and symlinks for all tagged notes there. Using symlinks allows correct saving and syncing of changes made to the notes opened from new "Tag" directory.
 
 The script should be run *from a directory where all notes directories (folders) stored*.
 
