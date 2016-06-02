@@ -1,4 +1,4 @@
-This article is about using Android OS native apps to view and edit QOwnNotes made notes with maximum comfort and features. Most of the workarounds described here are specific for Linux but some can be used with any other OS. This article was composed on Linux and Android using the apps and workaround described below.
+This article is about using Android OS native apps to view and edit QOwnNotes made notes with maximum comfort and features. Most of the workarounds described here are specific for Linux but some can be used with any other OS. This article was composed on Linux and Android using the apps and workarounds described below.
 
 
 ## Android apps
@@ -109,11 +109,31 @@ QtObject {
 ```
 Using this script we will get the note files names as "Note name [tag1] [tag2]" so file name search can now search for tags.
 
-But search is not handy on the run. That's where the "path" shall be used. We'll make a second set of notes sorted into "tag" directories. Plain text files are quite small so it won't be a heavy burden.
+But search is not handy on the run. That's where the "path" shall be used. We'll make a parallel directory structure based on tags for quick navigation. With tags now appended to note name the shell script below will create a new "Tags" directory with tags as subdirs and symlinks for all tagged notes there. Using symlinks allows correct saving and syncing of changes made to the notes opened from new "Tags" directory.
 
-**Dir script section**
+The script should be run *from a directory where all notes directories (folders) stored*.
 
-**TODO: Dir script sections**
+```
+#!/bin/bash
+
+IFS=$'\n'
+
+rm -r Tag
+mkdir -p Tag
+
+for file in $(find `pwd` -name *.md)
+do 
+    for tag in $(echo $file|awk -vRS="]" -vFS="[" '{print $2}')
+    do 
+    #[[ $tag="\n" ]] && tag=Untagged 
+    test -d "Tag/$tag" || mkdir -p "Tag/$tag" && cp -s $file "Tag/$tag" 
+    done
+done
+```
+
+As usual, while I used this script on my notes many times, any damage it can do is your responsibility. Make backup before using some internet guy's scripts on your files.
+
+**TODO: While Android and BTSync support symlinks my phone for some reason doesn't. Need to make it work and post a description or a workaround**
 
 
 ### Render inline images
@@ -127,7 +147,6 @@ While QOwnNotes insert only relative link there's a script that will change them
 [One of the example scripts](https://github.com/pbek/QOwnNotes/blob/develop/doc/scripting/absolute-media-links.qml) is just about that - putting absolute links instead of default relative ones. So load it in the scripting section in QOwnNotes options and give it a try. 
 
 **TODO: Make sure the script actually works**
-**MAYBE: Work out second way with having set of "export dirs" or having an external script that will put links to phone mode and back (maybe run on phone)**
 
 To "convert" already written notes you can run the following bash script *from a directory where all notes directories (folders) stored*:
 ```
@@ -139,8 +158,7 @@ for d in *
 do ( cd $d && sed -i -e "s|file://media|file://$PWD/media|g" *.md )
 done
 ```
-As usual, while I used this script on my notes many times, any damage it can do is your responsibility. Make backup before using some internet guy's scripts on your files.
- 
+The previous declaimer about shell scripts is valid for this one too.
 
 ### Links to other notes and files
 
