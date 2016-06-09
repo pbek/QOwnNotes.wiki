@@ -1,4 +1,4 @@
-This article is about using Android OS native apps to view and edit QOwnNotes made notes with maximum comfort and features. Most of the workarounds described here are specific for Linux but some can be used with any other OS. This article was composed on Linux and Android using the apps and workarounds described below.
+This article is about using Android OS native apps to view and edit QOwnNotes made notes with maximum comfort and features. Most of the workarounds described here are specific for Linux but few can be used with any other OS. This article was composed on Linux and Android using the apps and workarounds described below.
 
 
 ## Android apps
@@ -31,7 +31,7 @@ We need all notes available on the phone and synced two-way. QOwnNotes has built
 
 As we use markdown editor QOwnNotes note file format should be ".md", not ".txt".
 
-I run BitTorrent Sync on my Linux laptop, Android phone and Synology NAS which acts as an "always on" sync target. After proper setting I haven't yet encountered any issue with using this setup for two-way sync.
+I run BitTorrent Sync on my Linux laptop, Android phone and Synology NAS which acts as an "always on" sync target. After proper setting I haven't yet encountered any issue with using this setup for two-way sync as long as I edit notes on one device at a time.
 
 My QOwnNotes note folders on the laptop are all stored in one directory which is synced with the "save directory" of Android markdown editor.
 
@@ -109,31 +109,87 @@ QtObject {
 ```
 Using this script we will get the note files names as "Note name [tag1] [tag2]" so file name search can now search for tags.
 
-But search is not handy on the run. That's where the "path" shall be used. We'll make a parallel directory structure based on tags for quick navigation. With tags now appended to note name the shell script below will create a new "Tag" directory with tags as subdirs and symlinks for all tagged notes there. Using symlinks allows correct saving and syncing of changes made to the notes opened from new "Tag" directory.
+But search is not handy on the run. That's where the "path" shall be used. We'll make a parallel directory structure based on tags for quick navigation. With tags now appended to note names the shell script below will create a new "Tag" directory with tags and "untagged" as subdirs and symlinks for all notes there. Using symlinks allows correct saving and syncing of changes made to the notes opened from new "Tag" directory.
+
+Files in "Tag" directory can be modified and it will sync to original notes. Creating new notes or deleting notes in "Tag" won't. New notes will be deleted, deleted notes will be back again. So do creation/deletion in original note folders. 
 
 The script should be run *from a directory where all notes directories (folders) stored*.
 
 ```
 #!/bin/bash
 
+# Set dir names here.
+tag_dir=Tag
+untagged_dir=Untagged
+
+# Clear tag dir.
+rm -r $tag_dir
+mkdir -p $tag_dir
+
+# Create symlinks in tag dir. Ignores hidden dirs and files like BTSync's ".sync".
 IFS=$'\n'
-
-rm -r Tag
-mkdir -p Tag
-
-for file in $(find `pwd` -name *.md)
+for file in $(find `pwd` -name *.md -not -path '*/\.*')
 do 
+    ## Tagged to tags dirs.
     for tag in $(echo $file|awk -vRS="]" -vFS="[" '{print $2}')
     do 
-    test -d "Tag/$tag" || mkdir -p "Tag/$tag" && cp -s $file "Tag/$tag" 
+    test -d "$tag_dir/$tag" || mkdir -p "$tag_dir/$tag" && cp -s $file "$tag_dir/$tag" 
+    done
+    
+    ## Untagged to untagged dir.
+    for untagged in $(echo $file|grep -v ].md)
+    do
+    test -d "$tag_dir/$untagged_dir" || mkdir -p "$tag_dir/$untagged_dir" && cp -s $file "$tag_dir/$untagged_dir"
     done
 done
 ```
 
-As usual, while I used this script on my notes many times, any damage it can do is your responsibility. Make backup before using some internet guy's scripts on your files.
+I used this script on my notes many times, however any damage it can do is your responsibility. Make backup before using some internet guy's scripts on your files.
 
-**TODO: While Android and BTSync support symlinks my phone for some reason doesn't. Need to make it work and post a description or a workaround**
+While Android and BTSync support symlinks my phone for some reason doesn't. After I synced the results of the script above to my phone the symlinks on it vanished. 
 
+So if your phone doesn't eat symlinks the script above is the best option. If it does there's is another way which is little longer.
+
+The script below will do the same as the one above but with files instead of symlinks. It uses a "buffer" dir for modifications syncing.
+
+```
+#!/bin/bash
+
+# Set dir names here. You can also put full path for buffer dir so it won't be in the current dir.
+tag_dir=Tag
+buffer_dir=.Tag-buffer
+untagged_dir=Untagged
+
+# Copy modified notes from synced tag dir to buffer dir. They will go to the source dirs through hardlinks.
+cp -urT $tag_dir $buffer_dir
+
+# Modified notes are in source dirs. Clear buffer and tag dirs.
+rm -r $tag_dir $buffer_dir 
+
+# Create hardlinks for notes in buffer dir. Ignores hidden dirs and files like BTSync's ".sync".
+IFS=$'\n'
+mkdir -p $buffer_dir
+
+for file in $(find `pwd` -name *.md -not -path '*/\.*')
+do 
+    ## Tagged to tags dirs.
+    for tag in $(echo $file|awk -vRS="]" -vFS="[" '{print $2}')
+    do 
+    test -d "$buffer_dir/$tag" || mkdir -p "$buffer_dir/$tag" && ln $file "$buffer_dir/$tag" 
+    done
+
+    ## Untagged to untagged dir.
+    for untagged in $(echo $file|grep -v ].md)
+    do
+    test -d "$buffer_dir/$untagged_dir" || mkdir -p "$buffer_dir/$untagged_dir" && ln $file "$buffer_dir/$untagged_dir"
+    done
+done
+
+# Copy buffer dir to tag dir. If we sync hardlinks instead of their copies BTSync will replace them with newer files from phone and we won't get modifications back to source dir.
+cp -rT $buffer_dir $tag_dir 
+```
+
+**TODO: Script activation**
 
 ### Render inline images
 
