@@ -224,7 +224,7 @@ Wanted to pull some smart workarounds from my sleeve but I don't have any. Markd
 
 [Todo.txt format](http://todotxt.com/) is like markdown for todo lists. It's functional yet it's plain text. Simple and portable.
 
-Best todo.txt app for Android I found is [Simpletask](https://play.google.com/store/apps/details?id=nl.mpcjanssen.simpletask&hl=en) - which provides the great UI for the todo.txt syntax files, even for those having .md extension. I use it's cloudless edition since the only cloud app support is Dropbox.
+Best todo.txt app for Android I found is [Simpletask](https://play.google.com/store/apps/details?id=nl.mpcjanssen.simpletask&hl=en) - which provides the great UI for the todo.txt syntax files, even for those having .md extension. I use it's cloudless edition since the only cloud the app supports is Dropbox.
 
 There are some apps for the desktop too, but I prefer plain text in QOwnNotes. To make it structured I put in section headlines followed by "h:1" in-text tag which tells Simpletask not to parse the line as task. Empty lines are also safe to use.
 
@@ -233,7 +233,7 @@ There are some apps for the desktop too, but I prefer plain text in QOwnNotes. T
 
 Markdown editor provides additional features but it's too bloated when it comes to putting in notes on the run. We need something lightning fast. The fastest Andorid notepad I've found is [Fast Notepad](https://play.google.com/store/apps/details?id=com.taxaly.noteme.v2&hl=en). Change it's "save path" to the note directory you use for inbox and all new notes will appear in QOwnNotes. 
 
-For having even faster use I've put the shortcut for it's EditorActivity to the main screen. Such app activity shortcuts can be put by Sumsung TouchWiz, using [Tasker](https://play.google.com/store/apps/details?id=net.dinglisch.android.taskerm&hl=en) with [Secure Setting plug-in](https://play.google.com/store/apps/details?id=com.intangibleobject.securesettings.plugin&hl=en) or [many other apps](https://play.google.com/store/search?q=activity%20shortcut&c=apps&hl=en).
+For having even faster use I've put the shortcut for it's EditorActivity to the main screen. Such app activity shortcuts can be put by Samsung TouchWiz, using [Tasker](https://play.google.com/store/apps/details?id=net.dinglisch.android.taskerm&hl=en) with [Secure Setting plug-in](https://play.google.com/store/apps/details?id=com.intangibleobject.securesettings.plugin&hl=en) or [many other apps](https://play.google.com/store/search?q=activity%20shortcut&c=apps&hl=en).
 
 As such "fast notes" will have .txt extension they won't be shown in markdown editor, only in Fast Notepad. They will appear in QOwnNotes though where you can move their content to some other notes.
 
