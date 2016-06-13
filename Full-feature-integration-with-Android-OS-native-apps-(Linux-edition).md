@@ -247,7 +247,7 @@ inbox_dir=/storage/emulated/0/Android/data/com.ryeeeeee.markdownx/files/notes/
 # Put inbox note file name here. Can have absolute path.
 inbox_name="!Inbox.md"
 
-# Appending/prepending mode: newer_first or older_first
+# Entry sorting mode: newer_first or older_first
 mode=newer_first
 
 
@@ -257,10 +257,8 @@ cd "$inbox_dir"
 for txt in $(ls -tr *.txt)
 do mod_time=$(date -r "$txt")
 entry=$(echo -e "\n**$mod_time**\n$(cat $txt)")
-
 [ $mode = newer_first ] && echo -e "$entry" | cat - "$inbox_name" > temp && mv temp "$inbox_name"
 [ $mode = older_first ] && echo -e "$entry" >> "$inbox_name"
-
 rm -f $txt
 done
 ```
