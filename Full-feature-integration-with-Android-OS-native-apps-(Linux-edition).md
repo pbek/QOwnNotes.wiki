@@ -25,7 +25,7 @@ Personally I like MarkdownX more but Writeily Pro is strong contender and have s
 I have not found any Android markdown editor which could render relative links. The importance of this will be explained later.
 
 
-## Synchronisation 
+## Synchronization 
 
 We need all notes available on the phone and synced two-way. QOwnNotes has built-in support for OwnCloud which has an Android client. Also note files can be synced using [BitTorrent Sync](https://getsync.com/) or [Syncthing](https://www.syncthing.net/).
 
@@ -237,29 +237,8 @@ For having even faster use I've put the shortcut for it's EditorActivity to the 
 
 As such "fast notes" will have .txt extension they won't be shown in markdown editor, only in Fast Notepad. They will appear in QOwnNotes though where you can move their content to some other notes.
 
-I tend to use really short "fast notes" and I prefer to have them all in one note on my desktop. Since all the "fast notes" are .txt files here is the script that will merge all found .txt files to a single note. It will also put date at time before each entry. Sorting mode can be set inside the script.
-```
-#!/bin/bash
+I tend to use really short "fast notes" and I prefer to have them all in one note on my desktop. 
 
-# Put the path to the directory where all inbox .txt files go
-inbox_dir=/storage/emulated/0/Android/data/com.ryeeeeee.markdownx/files/notes/
+I've made a script called [Bash-note](https://github.com/Maboroshy/Bash-note) to be used with QOwnNotes. It has a function to merge all "fast notes" to a single note in an elegant way. Give it a try.
 
-# Put inbox note file name here. Can have absolute path.
-inbox_name="!Inbox.md"
-
-# Entry sorting mode: newer_first or older_first
-mode=newer_first
-
-
-cd "$inbox_dir" 
-[ -f "$inbox_name" ] || touch "$inbox_name"
-
-for txt in $(ls -tr *.txt)
-do mod_time=$(date -r "$txt")
-entry=$(echo -e "\n**$mod_time**\n$(cat $txt)")
-[ $mode = newer_first ] && echo -e "$entry" | cat - "$inbox_name" > temp && mv temp "$inbox_name"
-[ $mode = older_first ] && echo -e "$entry" >> "$inbox_name"
-rm -f $txt
-done
-```
 **TODO: Workout conversion of images put to inbox into notes.**
